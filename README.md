@@ -15,19 +15,24 @@ Specs are written to `.claude/specs/{feature-name}/` (`requirements.md`, `design
 
 ## Install
 
+Copy the agents (`.claude/agents/`) and their slash commands (`.claude/commands/`) together.
+
 Per project:
 
 ```sh
-cp -r .claude/agents /path/to/your-project/.claude/
+mkdir -p /path/to/your-project/.claude
+cp -r .claude/agents .claude/commands /path/to/your-project/.claude/
 ```
 
 Globally:
 
 ```sh
-mkdir -p ~/.claude/agents && cp .claude/agents/*.md ~/.claude/agents/
+mkdir -p ~/.claude/agents ~/.claude/commands
+cp .claude/agents/*.md ~/.claude/agents/
+cp .claude/commands/*.md ~/.claude/commands/
 ```
 
-Claude Code reads agent files when a session starts. After you install, add, or edit an agent, start a new session to load the change.
+Claude Code reads agents and commands when a session starts. After you install, add, or edit one, start a new session to load the change.
 
 ## Managing agents
 
@@ -40,6 +45,19 @@ Claude Code no longer has the interactive `/agents` wizard. (`claude agents` now
 - **Run one as the main agent**: `claude --agent spec`.
 
 ## Usage
+
+### Slash commands
+
+| Command | Agent | Example |
+|---|---|---|
+| `/spec` | `spec` | `/spec build user authentication`, then `/spec approved`, `/spec <feedback>`, `/spec run task 3` |
+| `/quick-spec` | `quick-spec` | `/quick-spec CSV export feature` |
+| `/bugfix` | `bugfix` | `/bugfix login fails when the session expires` |
+| `/planner` | `plan` | `/planner migrate to PostgreSQL` |
+
+The plan command is called `/planner` because Claude Code already has a built-in `/plan` command.
+
+### Plain prompts
 
 ```
 > Use the spec agent to build user authentication
