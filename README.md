@@ -27,6 +27,18 @@ Globally:
 mkdir -p ~/.claude/agents && cp .claude/agents/*.md ~/.claude/agents/
 ```
 
+Claude Code reads agent files when a session starts. After you install, add, or edit an agent, start a new session to load the change.
+
+## Managing agents
+
+Claude Code no longer has the interactive `/agents` wizard. (`claude agents` now manages background sessions, not subagents.) To manage subagents, work with the files directly:
+
+- **Create**: add a Markdown file to `.claude/agents/` (project) or `~/.claude/agents/` (global). It needs `name`, `description`, and optionally `tools` and `model` in YAML frontmatter, followed by the system prompt. Use the files in this repo as templates.
+- **Edit**: change the file, then start a new session.
+- **Remove**: delete the file.
+- **Check what's loaded**: ask Claude in a session, e.g. `> Which subagents are available?`
+- **Run one as the main agent**: `claude --agent spec`.
+
 ## Usage
 
 ```
